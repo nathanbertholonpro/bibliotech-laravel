@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Livre extends Model
 {
@@ -16,6 +17,7 @@ class Livre extends Model
     protected $fillable = [
         'titre',
         'auteur_id',
+        'editeur_id',
         'annee',
         'nb_pages',
         'isbn',
@@ -28,6 +30,16 @@ class Livre extends Model
     public function auteur(): BelongsTo
     {
         return $this->belongsTo(Auteur::class);
+    }
+
+    public function editeur(): BelongsTo
+    {
+        return $this->belongsTo(Editeur::class);
+    }
+
+    public function emprunts(): HasMany
+    {
+        return $this->hasMany(Emprunt::class);
     }
 
     protected function casts(): array
@@ -56,11 +68,11 @@ class Livre extends Model
     }
 
     /**
-     * Recherche par titre ou auteur.
-     * Le where(function…) produit : WHERE (titre LIKE ? OR auteur LIKE ?)
+     * Recherche par titre, auteur ou éditeur.
+     * Le where(function…) produit un groupe de conditions reliées par OR.
      * Les parenthèses empêchent le OR d'« avaler » les autres conditions (disponible = 1…).
      */
-    public function scopeRecherche($query, ?string $terme)
+    public function scopeRecherche(Builder $query, ?string $terme): Builder
     {
         if (! $terme) {
             return $query;
@@ -68,10 +80,12 @@ class Livre extends Model
 
         return $query->where(function ($q) use ($terme) {
             $q->where('titre', 'like', "%{$terme}%")
-            ->orWhereHas('auteur', function ($a) use ($terme) {
-                $a->where('nom', 'like', "%{$terme}%")
-                    ->orWhere('prenom', 'like', "%{$terme}%");
-            });
+                ->orWhereHas('auteur', function ($a) use ($terme) {
+                    $a->where('nom', 'like', "%{$terme}%")
+                        ->orWhere('prenom', 'like', "%{$terme}%");
+                })->orWhereHas('editeur', function (Builder $e) use ($terme) {
+                    $e->where('nom', 'like', "%{$terme}%");
+                });
         });
     }
 

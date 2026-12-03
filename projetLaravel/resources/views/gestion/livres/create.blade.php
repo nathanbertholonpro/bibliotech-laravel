@@ -34,6 +34,20 @@
         </div>
 
         <div class="mb-3">
+            <label for="editeur_id" class="form-label">Éditeur</label>
+            <select id="editeur_id" name="editeur_id" class="form-select @error('editeur_id') is-invalid @enderror">
+                <option value="">— Non renseigné —</option>
+                @foreach ($editeurs as $editeur)
+                    <option value="{{ $editeur->id }}" @selected(old('editeur_id') == $editeur->id)>
+                        {{ $editeur->nom }}
+                    </option>
+                @endforeach
+            </select>
+            @error('editeur_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            <a href="{{ route('gestion.editeurs.create') }}" class="small">Ajouter un éditeur</a>
+        </div>
+
+        <div class="mb-3">
             <label for="categorie_id" class="form-label">Catégorie</label>
             <select id="categorie_id" name="categorie_id" class="form-select @error('categorie_id') is-invalid @enderror">
                 <option value="">— Choisir —</option>

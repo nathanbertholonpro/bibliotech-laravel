@@ -37,6 +37,15 @@
                             @endif
                         </dd>
 
+                        <dt class="col-sm-3"><i class="fas fa-building"></i> Éditeur</dt>
+                        <dd class="col-sm-9">
+                            @if ($livre->editeur)
+                                <a href="{{ route('editeurs.show', $livre->editeur) }}">{{ $livre->editeur->nom }}</a>
+                            @else
+                                <span class="text-muted">Non renseigné</span>
+                            @endif
+                        </dd>
+
                         <dt class="col-sm-3"><i class="fas fa-tag"></i> Catégorie</dt>
                         <dd class="col-sm-9">{{ $livre->categorie->nom ?? 'Non classé' }}</dd>
 
@@ -51,7 +60,7 @@
                     </dl>
 
                     <h2 class="h5">Résumé</h2>
-                    <p>{!! $livre->resume !!}</p>
+                    <p>{{ $livre->resume }}</p>
                 </div>
             </div>
         </div>

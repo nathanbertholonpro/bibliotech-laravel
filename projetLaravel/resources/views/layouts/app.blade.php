@@ -45,8 +45,40 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('livres.*') ? 'active' : '' }}" href="{{ route('livres.index') }}">
+                        <a class="nav-link {{ request()->routeIs('livres.index', 'livres.show', 'livres.search') ? 'active' : '' }}" href="{{ route('livres.index') }}">
                             <i class="fas fa-book"></i> Catalogue
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('livres.nouveautes') ? 'active' : '' }}" href="{{ route('livres.nouveautes') }}">
+                            <i class="fas fa-sparkles"></i> Nouveautés
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('categories.tableau-de-bord') ? 'active' : '' }}" href="{{ route('categories.tableau-de-bord') }}">
+                            <i class="fas fa-chart-bar"></i> Tableau de bord
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('editeurs.tableau-de-bord', 'editeurs.show') ? 'active' : '' }}" href="{{ route('editeurs.tableau-de-bord') }}">
+                            <i class="fas fa-building"></i> Éditeurs
+                        </a>
+                    </li>
+                    @if (auth()->user()?->role === 'bibliothecaire' || auth()->user()?->role === 'admin')
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('gestion.auteurs.*') ? 'active' : '' }}" href="{{ route('gestion.auteurs.index') }}">
+                                <i class="fas fa-user-edit"></i> Gestion auteurs
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('gestion.editeurs.*') ? 'active' : '' }}" href="{{ route('gestion.editeurs.index') }}">
+                                <i class="fas fa-building"></i> Gestion éditeurs
+                            </a>
+                        </li>
+                    @endif
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('mediatheque') ? 'active' : '' }}" href="{{ route('mediatheque') }}">
+                            <i class="fas fa-landmark"></i> La médiathèque
                         </a>
                     </li>
                     <li class="nav-item">
@@ -63,11 +95,24 @@
 
                 <form class="d-flex" action="{{ route('livres.search') }}" method="GET" role="search">
                     <input class="form-control me-2" type="search" name="q" aria-label="Rechercher"
-                           placeholder="Titre ou auteur…" value="{{ request('q') }}">
+                           placeholder="Titre, auteur ou éditeur…" value="{{ request('q') }}">
                     <button class="btn btn-outline-light" type="submit" aria-label="Lancer la recherche">
                         <i class="fas fa-search"></i>
                     </button>
                 </form>
+
+                <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
+                    @auth
+                        <span class="text-white">{{ auth()->user()->name }}</span>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="btn btn-outline-light" type="submit">Se déconnecter</button>
+                        </form>
+                    @else
+                        <a class="btn btn-outline-light" href="{{ route('login') }}">Connexion</a>
+                        <a class="btn btn-light" href="{{ route('register') }}">Inscription</a>
+                    @endauth
+                </div>
             </div>
         </div>
     </nav>

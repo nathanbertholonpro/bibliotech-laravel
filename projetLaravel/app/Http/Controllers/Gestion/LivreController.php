@@ -6,16 +6,24 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LivreRequest;
 use App\Models\Auteur;
 use App\Models\Categorie;
+use App\Models\Editeur;
 use App\Models\Livre;
-use Illuminate\Http\Request;
 
 class LivreController extends Controller
 {
     public function index()
     {
-        $livres = Livre::with(['auteur', 'categorie'])->orderBy('titre')->paginate(15);
+        $livres = Livre::with(['auteur', 'categorie', 'editeur'])
+            ->when(request()->filled('categorie'), fn ($query) => $query->where('categorie_id', request('categorie')))
+            ->orderBy('titre')
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('gestion.livres.index', ['livres' => $livres]);
+        return view('gestion.livres.index', [
+            'livres' => $livres,
+            'categories' => Categorie::orderBy('nom')->get(),
+            'categorieSelectionnee' => request('categorie'),
+        ]);
     }
 
     public function create()
@@ -23,6 +31,7 @@ class LivreController extends Controller
         return view('gestion.livres.create', [
             'auteurs' => Auteur::orderBy('nom')->get(),
             'categories' => Categorie::orderBy('nom')->get(),
+            'editeurs' => Editeur::orderBy('nom')->get(),
         ]);
     }
 
@@ -39,23 +48,38 @@ class LivreController extends Controller
 
     public function show(Livre $livre)
     {
-        $livre->load(['auteur', 'categorie']);
+        $livre->load(['auteur', 'categorie', 'editeur']);
 
         return view('gestion.livres.show', ['livre' => $livre]);
     }
 
     public function edit(Livre $livre)
     {
-        //
+        return view('gestion.livres.edit', [
+            'livre' => $livre,
+            'auteurs' => Auteur::orderBy('nom')->get(),
+            'categories' => Categorie::orderBy('nom')->get(),
+            'editeurs' => Editeur::orderBy('nom')->get(),
+        ]);
     }
 
-    public function update(Request $request, Livre $livre)
+    public function update(LivreRequest $request, Livre $livre)
     {
-        //
+        $livre->update([
+            ...$request->validated(),
+            'disponible' => $request->boolean('disponible'),
+        ]);
+
+        return redirect()->route('gestion.livres.index')
+            ->with('success', "« {$livre->titre} » a été modifié.");
     }
 
     public function destroy(Livre $livre)
     {
-        //
+        $titre = $livre->titre;
+        $livre->delete();
+
+        return redirect()->route('gestion.livres.index')
+            ->with('success', "« {$titre} » a été supprimé.");
     }
 }

@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CategorieSeeder::class,
             LivreSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

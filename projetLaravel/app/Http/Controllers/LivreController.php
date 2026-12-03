@@ -14,7 +14,7 @@ class LivreController extends Controller
      */
     public function index(): View
     {
-        $livres = Livre::with(['categorie', 'auteur'])->orderBy('titre')->get();
+        $livres = Livre::with(['categorie', 'auteur', 'editeur'])->orderBy('titre')->get();
 
         return view('livres.index', [
             'livres' => $livres,
@@ -28,13 +28,29 @@ class LivreController extends Controller
     }
 
     /**
+     * Vitrine des nouveautés : les 6 derniers livres disponibles entrés au catalogue.
+     */
+    public function nouveautes(): View
+    {
+        $livres = Livre::with(['categorie', 'auteur', 'editeur'])
+            ->disponible()
+            ->latest()
+            ->take(6)
+            ->get();
+
+        return view('livres.nouveautes', [
+            'livres' => $livres,
+        ]);
+    }
+
+    /**
      * Fiche d'un livre. findOrFail() renvoie une page 404 si l'id n'existe pas.
      */
     public function show(int $id): View
     {
-        $livre = Livre::with(['categorie', 'auteur'])->findOrFail($id);
+        $livre = Livre::with(['categorie', 'auteur', 'editeur'])->findOrFail($id);
 
-        $livresAssocies = Livre::with(['categorie', 'auteur'])
+        $livresAssocies = Livre::with(['categorie', 'auteur', 'editeur'])
             ->where('categorie_id', $livre->categorie_id)
             ->whereKeyNot($livre->id)
             ->take(3)
@@ -47,13 +63,13 @@ class LivreController extends Controller
     }
 
     /**
-     * Recherche par titre ou auteur : /recherche?q=hugo
+     * Recherche par titre, auteur ou éditeur : /recherche?q=hugo
      */
     public function search(Request $request): View
     {
         $query = trim((string) $request->query('q', ''));
 
-        $livres = Livre::with(['categorie', 'auteur'])
+        $livres = Livre::with(['categorie', 'auteur', 'editeur'])
             ->when($query !== '', fn ($builder) => $builder->recherche($query))
             ->orderBy('titre')
             ->get();

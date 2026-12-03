@@ -13,8 +13,8 @@
             <h1 class="h3"><i class="fas fa-search"></i> Rechercher un livre</h1>
             <form action="{{ route('livres.search') }}" method="GET" class="mt-3">
                 <div class="input-group">
-                    <input type="text" name="q" class="form-control form-control-lg" aria-label="Titre ou auteur"
-                           placeholder="Titre ou auteur…" value="{{ $query }}">
+                    <input type="text" name="q" class="form-control form-control-lg" aria-label="Titre, auteur ou éditeur"
+                           placeholder="Titre, auteur ou éditeur…" value="{{ $query }}">
                     <button class="btn btn-primary" type="submit">Rechercher</button>
                 </div>
             </form>
