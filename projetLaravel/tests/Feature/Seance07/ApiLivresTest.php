@@ -124,4 +124,40 @@ class ApiLivresTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['titre', 'auteur_id']);
     }
+
+    // ── Mission 7.5 🔴 — Obtenir un jeton ─────────────────────────
+
+    public function test_m5_des_identifiants_incorrects_renvoient_une_erreur_neutre(): void
+    {
+        $this->postJson('/api/jetons', [
+            'email' => 'inconnu@example.test',
+            'password' => 'mot-de-passe',
+            'appareil' => 'Application mobile',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['email'])
+            ->assertJsonPath('errors.email.0', 'Identifiants incorrects.');
+
+        $this->postJson('/api/jetons', [
+            'email' => $this->bibliothecaire()->email,
+            'password' => 'mot-de-passe-incorrect',
+            'appareil' => 'Application mobile',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.email.0', 'Identifiants incorrects.');
+    }
+
+    public function test_m5_un_compte_valide_recoit_un_jeton(): void
+    {
+        $bibliothecaire = $this->bibliothecaire();
+
+        $this->postJson('/api/jetons', [
+            'email' => $bibliothecaire->email,
+            'password' => 'password',
+            'appareil' => 'Application mobile',
+        ])
+            ->assertCreated()
+            ->assertJsonStructure(['jeton'])
+            ->assertJsonPath('jeton', fn ($jeton) => is_string($jeton) && str_contains($jeton, '|'));
+    }
 }
