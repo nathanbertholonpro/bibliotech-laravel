@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\Auteur;
 use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Database\Seeder;
-use App\Models\Auteur;
 
 class LivreSeeder extends Seeder
 {

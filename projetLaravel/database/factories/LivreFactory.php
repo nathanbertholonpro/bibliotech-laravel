@@ -2,10 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Models\Auteur;
 use App\Models\Categorie;
 use App\Models\Livre;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Auteur;
 
 /**
  * Fabrique de livres pour les tests : Livre::factory()->create()

@@ -2,15 +2,17 @@
 
 namespace App\Models;
 
+use Database\Factories\AuteurFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Auteur extends Model
 {
-    /** @use HasFactory<\Database\Factories\AuteurFactory> */
+    /** @use HasFactory<AuteurFactory> */
     use HasFactory;
+
     protected $fillable = ['nom', 'prenom', 'nationalite', 'date_naissance', 'biographie'];
 
     protected function casts(): array
@@ -28,7 +30,4 @@ class Auteur extends Model
     {
         return $this->hasMany(Livre::class);
     }
-
 }
-
-
