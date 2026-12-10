@@ -24,7 +24,7 @@ class Fiches02Et03Test extends TestCase
             Auteur::factory()->create(['nom' => sprintf('Auteur %02d', $numero)]);
         }
 
-        $this->actingAs($this->bibliothecaire())
+        $this->actingAs($this->utilisateurAvecRole('admin'))
             ->get(route('gestion.auteurs.index'))
             ->assertOk()
             ->assertViewHas('auteurs', fn ($auteurs) => $auteurs instanceof LengthAwarePaginator
@@ -37,7 +37,7 @@ class Fiches02Et03Test extends TestCase
 
     public function test_un_auteur_est_ajoute_avec_validation_et_message_de_confirmation(): void
     {
-        $this->actingAs($this->bibliothecaire())
+        $this->actingAs($this->utilisateurAvecRole('admin'))
             ->from(route('gestion.auteurs.create'))
             ->post(route('gestion.auteurs.store'), [
                 'nom' => 'Nothomb',
@@ -50,7 +50,7 @@ class Fiches02Et03Test extends TestCase
 
         $this->assertDatabaseHas('auteurs', ['nom' => 'Nothomb', 'prenom' => 'Amélie']);
 
-        $this->actingAs($this->bibliothecaire())
+        $this->actingAs($this->utilisateurAvecRole('admin'))
             ->from(route('gestion.auteurs.create'))
             ->post(route('gestion.auteurs.store'), [
                 'nom' => '',
@@ -68,17 +68,28 @@ class Fiches02Et03Test extends TestCase
         $auteurSansLivre = Auteur::factory()->create(['nom' => 'Auteur isolé', 'prenom' => null]);
         Livre::factory()->create(['titre' => 'Germinal', 'auteur_id' => $auteurAvecLivre->id]);
 
-        $this->actingAs($this->bibliothecaire())
+        $this->actingAs($this->utilisateurAvecRole('admin'))
             ->get(route('gestion.auteurs.show', $auteurAvecLivre))
             ->assertOk()
             ->assertSee('Émile Zola')
             ->assertSee('Germinal');
 
-        $this->actingAs($this->bibliothecaire())
+        $this->actingAs($this->utilisateurAvecRole('admin'))
             ->get(route('gestion.auteurs.tableau-de-bord'))
             ->assertOk()
             ->assertSee('Auteur isolé')
             ->assertViewHas('auteursSansLivre', fn ($auteurs) => $auteurs->contains('id', $auteurSansLivre->id));
+    }
+
+    public function test_un_bibliothecaire_ne_peut_pas_acceder_a_la_gestion_des_auteurs(): void
+    {
+        $this->actingAs($this->bibliothecaire())
+            ->get(route('gestion.auteurs.index'))
+            ->assertForbidden();
+
+        $this->actingAs($this->bibliothecaire())
+            ->get(route('home'))
+            ->assertDontSee('Gestion auteurs');
     }
 
     public function test_editeur_est_relie_aux_livres_et_sa_suppression_conserve_les_livres(): void

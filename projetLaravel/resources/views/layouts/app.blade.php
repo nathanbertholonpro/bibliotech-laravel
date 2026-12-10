@@ -64,12 +64,14 @@
                             <i class="fas fa-building"></i> Éditeurs
                         </a>
                     </li>
-                    @if (auth()->user()?->role === 'bibliothecaire' || auth()->user()?->role === 'admin')
+                    @if (auth()->user()?->role === 'admin')
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('gestion.auteurs.*') ? 'active' : '' }}" href="{{ route('gestion.auteurs.index') }}">
                                 <i class="fas fa-user-edit"></i> Gestion auteurs
                             </a>
                         </li>
+                    @endif
+                    @if (auth()->user()?->role === 'bibliothecaire' || auth()->user()?->role === 'admin')
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('gestion.editeurs.*') ? 'active' : '' }}" href="{{ route('gestion.editeurs.index') }}">
                                 <i class="fas fa-building"></i> Gestion éditeurs

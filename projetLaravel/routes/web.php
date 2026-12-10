@@ -4,8 +4,8 @@ use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\AuteurController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategorieController;
-use App\Http\Controllers\EmpruntController;
 use App\Http\Controllers\EditeurController;
+use App\Http\Controllers\EmpruntController;
 use App\Http\Controllers\Gestion;
 use App\Http\Controllers\LivreController;
 use Illuminate\Support\Facades\Route;
@@ -51,14 +51,17 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 Route::middleware(['auth', 'role:bibliothecaire,admin'])->prefix('gestion')->name('gestion.')->group(function () {
     Route::resource('livres', Gestion\LivreController::class);
-    Route::get('/auteurs/tableau-de-bord', [Gestion\AuteurController::class, 'tableauDeBord'])->name('auteurs.tableau-de-bord');
-    Route::resource('auteurs', Gestion\AuteurController::class)->only(['index', 'create', 'store', 'show']);
     Route::resource('editeurs', Gestion\EditeurController::class)->except(['show']);
     Route::resource('categories', Gestion\CategorieController::class)
         ->parameters(['categories' => 'categorie'])
         ->except(['show']);
     Route::get('/emprunts/retards', [EmpruntController::class, 'retards'])->name('emprunts.retards');
     Route::post('/emprunts/{emprunt}/retour', [EmpruntController::class, 'retour'])->name('emprunts.retour');
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('gestion')->name('gestion.')->group(function () {
+    Route::get('/auteurs/tableau-de-bord', [Gestion\AuteurController::class, 'tableauDeBord'])->name('auteurs.tableau-de-bord');
+    Route::resource('auteurs', Gestion\AuteurController::class)->only(['index', 'create', 'store', 'show']);
 });
 
 Route::middleware('auth')->group(function () {
