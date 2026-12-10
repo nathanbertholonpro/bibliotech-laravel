@@ -3,7 +3,7 @@
 > Cochez (`[ ]` → `[x]`) au fur et à mesure, puis **committez** ce fichier.
 > Une mission 🟢 ou 🟡 n'est cochée que si ses tests passent.
 
-**Nom :** · **Dépôt :** · **URL de mise en ligne (séance 8) :**
+**Nom :** Nathan Bertholon · **Dépôt :** https://github.com/nathanbertholonpro/bibliotech-laravel · **URL de mise en ligne (séance 8) :** à renseigner après déploiement
 
 ---
 

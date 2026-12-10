@@ -8,26 +8,32 @@
 |---|---|
 | **Intitulé** | BiblioTech — évolution d'une application web de médiathèque (Laravel) |
 | **Contexte** | Situation professionnelle en formation, BTS SIO 2ᵉ année, option SLAM |
-| **Période** | du __/__/__ au __/__/__ |
-| **Dépôt** | https://github.com/… |
-| **Application en ligne** | https://… |
+| **Période** | du 03/11/2026 au 10/12/2026 |
+| **Dépôt** | https://github.com/nathanbertholonpro/bibliotech-laravel |
+| **Application en ligne** | À renseigner après déploiement |
 | **Technologies** | PHP 8.4, Laravel 13, MySQL 8.4, Blade/Bootstrap, Sanctum, PHPUnit, GitHub Actions, Codespaces |
 
 ## Ce que j'ai réalisé
 
-*En 5 à 8 lignes, à la première personne : la demande, ce que vous avez livré, une difficulté et comment vous l'avez résolue.*
+J'ai fait évoluer BiblioTech à partir des demandes de la médiathèque : catalogue, catégories, auteurs,
+éditeurs, authentification, emprunts et API REST. J'ai livré des écrans publics, un espace de gestion
+protégé par rôles et des services qui appliquent les règles métier. La difficulté principale a été de
+faire évoluer la base sans perdre les données : j'ai écrit des migrations de reprise pour les auteurs
+et les éditeurs, avec dédoublonnage. J'ai aussi sécurisé l'application avec une correction XSS,
+des tests automatisés, Sanctum et un audit des dépendances. Enfin, j'ai vérifié le style Laravel
+avec Pint et préparé la configuration de production.
 
 ## Compétences du tableau de synthèse
 
 | Compétence | Ce que je peux montrer | Séances | ☑ |
 |---|---|---|---|
-| **Gérer le patrimoine informatique** — *mettre en place et vérifier les niveaux d'habilitation associés à un service* | rôles adhérent / bibliothécaire / admin, middleware, 403 | 5, 7 | ☐ |
+| **Gérer le patrimoine informatique** — *mettre en place et vérifier les niveaux d'habilitation associés à un service* | rôles adhérent / bibliothécaire / admin, middleware, 403 | 5, 7 | ☑ |
 | **Gérer le patrimoine informatique** — *gérer des sauvegardes* | migrations réversibles, reprise des données auteurs, export de la base | 2 | ☐ |
-| **Répondre aux incidents et aux demandes d'assistance et d'évolution** — *traiter des demandes concernant les applications* | chaque séance part d'une demande de la médiathèque ; la faille XSS corrigée | 1 à 8 | ☐ |
-| **Développer la présence en ligne de l'organisation** — *participer à l'évolution d'un site Web exploitant les données de l'organisation* | catalogue, catégories, auteurs, API pour l'application mobile | 1, 2, 7 | ☐ |
-| **Travailler en mode projet** — *planifier les activités ; évaluer les indicateurs de suivi* | `PROGRESSION.md`, journal de séance, historique Git, tests verts par séance | 1 à 8 | ☐ |
+| **Répondre aux incidents et aux demandes d'assistance et d'évolution** — *traiter des demandes concernant les applications* | chaque séance part d'une demande de la médiathèque ; la faille XSS corrigée | 1 à 8 | ☑ |
+| **Développer la présence en ligne de l'organisation** — *participer à l'évolution d'un site Web exploitant les données de l'organisation* | catalogue, catégories, auteurs, API pour l'application mobile | 1, 2, 7 | ☑ |
+| **Travailler en mode projet** — *planifier les activités ; évaluer les indicateurs de suivi* | `PROGRESSION.md`, journal de séance, historique Git, tests verts par séance | 1 à 8 | ☑ |
 | **Mettre à disposition des utilisateurs un service informatique** — *réaliser les tests d'intégration et d'acceptation ; déployer un service* | tests automatisés, CI, recette, mise en ligne | 8 | ☐ |
-| **Organiser son développement professionnel** — *mettre en œuvre des outils et stratégies de veille* | documentation Laravel 13, OWASP, `composer audit` | 8 | ☐ |
+| **Organiser son développement professionnel** — *mettre en œuvre des outils et stratégies de veille* | documentation Laravel 13, OWASP, `composer audit` | 8 | ☑ |
 
 ## Preuves à joindre au portfolio
 
